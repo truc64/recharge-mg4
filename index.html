@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- La page ne peut parler qu'à l'IGN et à data.gouv.fr -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://data.geopf.fr; connect-src 'self' https://data.geopf.fr https://tabular-api.data.gouv.fr">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Recharge MG4</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Recharge">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#eef1f0">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="ligne">
+    <input id="dest" type="search" placeholder="Où vas-tu ?" aria-label="Destination" autocomplete="off" enterkeyhint="search">
+    <button id="maison" class="btn">Maison</button>
+    <button id="ouvrir-reglages" class="btn carre" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+    </button>
+  </div>
+  <div class="ligne depart">
+    <label for="depart">Départ</label>
+    <input id="depart" type="search" placeholder="Ma position" autocomplete="off" enterkeyhint="search">
+    <button id="gps" class="btn petit">Me localiser</button>
+  </div>
+  <ul id="suggestions" hidden></ul>
+</header>
+
+<div id="roule" class="alerte" hidden>Tu roules : pose le téléphone, arrête-toi pour t'en servir.</div>
+
+<main>
+  <div id="zone-carte">
+    <div id="carte"></div>
+    <button id="filtre" class="btn" aria-pressed="false">Voir aussi les lentes</button>
+    <div id="chargement" role="status" hidden></div>
+  </div>
+  <section id="resultat"><div id="synthese"></div><div id="liste"></div></section>
+</main>
+
+<footer>
+  <div id="reperes" hidden></div>
+  <div class="reglages">
+    <div class="pas" data-cle="batt"><span>Batterie %</span><div><button aria-label="Moins de batterie">−</button><input inputmode="decimal" aria-label="Batterie en %"><button aria-label="Plus de batterie">+</button></div></div>
+    <div class="pas" data-cle="conso"><span>kWh/100 km</span><div><button aria-label="Moins de consommation">−</button><input inputmode="decimal" aria-label="Consommation en kWh aux 100 km"><button aria-label="Plus de consommation">+</button></div></div>
+    <div class="pas" data-cle="reserve"><span>Réserve %</span><div><button aria-label="Moins de réserve">−</button><input inputmode="decimal" aria-label="Réserve en %"><button aria-label="Plus de réserve">+</button></div></div>
+  </div>
+</footer>
+
+<dialog id="accueil">
+  <h2>Avant de partir</h2>
+  <p>Règle tout à l'arrêt. Ne manipule jamais l'appli en conduisant.</p>
+  <button class="btn plein">Compris</button>
+</dialog>
+
+<dialog id="reglages">
+  <h2>Réglages</h2>
+  <label class="champ">Capacité utile de la batterie (kWh)<input id="cap" inputmode="decimal"></label>
+  <label class="champ">Affichage
+    <select id="theme"><option value="auto">Comme le téléphone</option><option value="clair">Clair</option><option value="sombre">Sombre</option></select>
+  </label>
+  <div class="champ"><span>Maison<small id="maison-txt"></small></span><button id="maison-oubli" class="btn petit">Oublier</button></div>
+  <div class="champ"><span>Bornes<small id="maj-txt"></small></span><button id="maj" class="btn petit">Actualiser</button></div>
+  <p class="note">Ton adresse et tes réglages sont enregistrés dans ce téléphone seulement. Pour chercher une adresse et calculer un trajet, le départ et la destination sont envoyés à l'IGN.</p>
+  <p class="note">Sources : IGN, data.gouv.fr, relevé de prix Kargit.</p>
+  <button class="btn plein fermer" autofocus>Fermer</button>
+</dialog>
+
+<script src="lib/leaflet.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
